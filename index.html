@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShineSpark - Профессиональная сборка ПК</title>
+    <style>
+        /* CSS стили */
+        :root {
+            --black: #000000;
+            --red: #e63946;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #3a0000);
+            background-attachment: fixed;
+            background-size: 200% 200%;
+            animation: gradient 15s ease infinite;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .blur-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+        
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            color: var(--white);
+            font-size: 24px;
+        }
+        
+        .logo span {
+            color: var(--red);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--red);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+        
+        .btn {
+            background-color: var(--red);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .services {
+            padding: 100px 10%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 36px;
+        }
+        
+        .section-title span {
+            color: var(--red);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .service-card i {
+            font-size: 50px;
+            color: var(--red);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .about {
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .about-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .contact {
+            padding: 100px 10%;
+            background-color: rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .telegram-contact {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .telegram-contact h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .telegram-contact p {
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #0088cc;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .telegram-link:hover {
+            background-color: #006699;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .telegram-link i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        footer {
+            background-color: var(--black);
+            padding: 30px 10%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .footer-logo h3 {
+            color: var(--white);
+        }
+        
+        .footer-logo span {
+            color: var(--red);
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 20px;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--red);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 15px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .about {
+                flex-direction: column;
+                padding: 60px 5%;
+            }
+            
+            .services {
+                padding: 60px 5%;
+            }
+            
+            .contact {
+                padding: 60px 5%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .social-links {
+                margin-top: 20px;
+            }
+        }
+    </style>
+    <!-- Иконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="blur-bg"></div>
+    
+    <header>
+        <div class="logo">
+            <!-- Здесь будет логотип -->
+            <img src="###" alt="ShineSpark Logo">
+            <h1>Shine<span>Spark</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero" id="home">
+        <h2>Профессиональная сборка ПК на заказ</h2>
+        <p>Соберем мощный компьютер для любых задач: от офисной работы до профессионального гейминга и видеомонтажа. Индивидуальный подход к каждому клиенту.</p>
+        <a href="#contact" class="btn">Связаться с нами</a>
+    </section>
+    
+    <section class="services" id="services">
+        <h2 class="section-title">Наши <span>услуги</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-gamepad"></i>
+                <h3>Игровые ПК</h3>
+                <p>Мощные компьютеры для комфортного гейминга в любых разрешениях и максимальных настройках графики.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-video"></i>
+                <h3>Рабочие станции</h3>
+                <p>Оптимальные конфигурации для видеомонтажа, 3D-моделирования, программирования и других профессиональных задач.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-home"></i>
+                <h3>Офисные решения</h3>
+                <p>Надежные и экономичные компьютеры для офисной работы с гарантией стабильности и производительности.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h3>Апгрейд ПК</h3>
+                <p>Модернизация вашего текущего компьютера для увеличения производительности и продления срока службы.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-headset"></i>
+                <h3>Консультации</h3>
+                <p>Помощь в выборе комплектующих, ответы на технические вопросы и рекомендации по сборке.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Гарантия и поддержка</h3>
+                <p>Гарантия на все работы и комплектующие, а также техническая поддержка после покупки.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <div class="about-img">
+            <!-- Замените на реальное изображение -->
+            <img src="shinesparklogo.jpg" alt="logo">
+        </div>
+        <div class="about-content">
+            <h2>Почему выбирают <span>ShineSpark</span>?</h2>
+            <p>Мы - команда профессионалов с многолетним опытом сборки компьютеров. Наша цель - предоставить клиентам не просто железо, а полностью готовое решение, идеально подходящее под их задачи и бюджет.</p>
+            <p>Мы тщательно тестируем каждую сборку, обеспечиваем оптимальное охлаждение и кабель-менеджмент, а также даем подробные рекомендации по использованию вашего нового ПК.</p>
+            <p>Наши специалисты всегда в курсе последних технологических трендов и помогут вам собрать компьютер, который будет актуален долгие годы.</p>
+            <a href="#contact" class="btn">Связаться с нами</a>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <h2 class="section-title">Свяжитесь <span>с нами</span></h2>
+        <div class="telegram-contact">
+            <h3>Мы в Telegram</h3>
+            <p>Для заказа сборки ПК или консультации напишите нам в Telegram. Мы ответим в кратчайшие сроки!</p>
+            <a href="https://t.me/ShineSparkRND" class="telegram-link" target="_blank">
+                <i class="fab fa-telegram"></i>
+                @ShineSparkRND
+            </a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" alt="ShineSpark Logo">
+                <h3>Shine<span>Spark</span></h3>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="https://t.me/ShineSparkRND" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ShineSpark. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // JavaScript код
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Анимация при скролле
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.service-card, .about-img, .about-content, .telegram-contact');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Инициализация анимации
+            window.addEventListener('load', function() {
+                const elements = document.querySelectorAll('.service-card, .about-img, .about-content, .telegram-contact');
+                elements.forEach(element => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(30px)';
+                    element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                });
+                
+                animateOnScroll();
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+</html>
